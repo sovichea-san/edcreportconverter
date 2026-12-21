@@ -1,0 +1,151 @@
+body {
+  font-family:
+    "Kantumruy Pro", "Siemreap", "Khmer OS Battambang", "Hanuman", sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.toast-enter {
+  animation: slideInRight 0.3s forwards cubic-bezier(0.4, 0, 0.2, 1);
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 8px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background: #374151;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 8px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+/* ================= Tab Buttons Navigation ================= */
+.tab-btn {
+  color: #6b7280;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .tab-btn {
+  color: #9ca3af;
+}
+
+/* Hover state */
+.tab-btn:hover {
+  color: #111827;
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.dark .tab-btn:hover {
+  color: #f3f4f6;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Active state (Light Mode) */
+.tab-btn.active {
+  color: #2563eb !important;
+  border-bottom-color: #2563eb !important;
+  font-weight: 700 !important;
+  background-color: rgba(37, 99, 235, 0.05) !important;
+}
+
+/* Active state (Dark Mode) */
+.dark .tab-btn.active {
+  color: #60a5fa !important;
+  border-bottom-color: #60a5fa !important;
+  font-weight: 700 !important;
+  background-color: rgba(96, 165, 250, 0.1) !important;
+  box-shadow: 0 4px 12px -2px rgba(96, 165, 250, 0.1);
+}
+
+/* Icon (emoji) animations */
+.tab-btn span {
+  opacity: 0.6;
+  filter: grayscale(40%);
+  display: inline-block;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover span {
+  opacity: 0.8;
+  filter: grayscale(10%);
+}
+
+.tab-btn.active span {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.15);
+}
+.drag-active {
+  border-color: #3b82f6 !important;
+  background-color: rgba(59, 130, 246, 0.08) !important;
+  transform: scale(1.01);
+}
+
+/* Sidebar Custom Styling & Transitions */
+#sidebarSection {
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s ease;
+}
+
+/* Custom dark text for sub-labels */
+.dark .text-gray-550 {
+  color: #9ca3af;
+}
+
+/* --- COLLAPSIBLE SIDEBAR RULES --- */
+
+/* Mobile view collapsing (vertical accordion) */
+@media (max-width: 1023px) {
+  #sidebarSection.collapsed #sidebarBody {
+    display: none !important;
+  }
+}
+
+/* Desktop view collapsing (horizontal sidebar shrink) */
+@media (min-width: 1024px) {
+  #sidebarSection.collapsed {
+    width: 4.5rem !important; /* w-18 */
+  }
+  
+  #sidebarSection.collapsed .sidebar-text {
+    display: none !important;
+  }
+  
+  #sidebarSection.collapsed .sidebar-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #sidebarSection.collapsed .sidebar-category > div {
+    justify-content: center;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+  
+  #sidebarSection.collapsed .sidebar-dot {
+    top: 0.5rem;
+    left: 2rem;
+  }
+}
+
